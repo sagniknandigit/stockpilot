@@ -1,11 +1,11 @@
 # Render Blueprint: StockPilot backend on Render's FREE tier.
-#   Dashboard → New → Blueprint → pick this repo. See DEPLOY.md for the full walkthrough.
+#   Dashboard → New → Blueprint → pick this repo (steps in README → "Deploying (free)").
 #
 #   Vercel (frontend) ──► stockpilot-api (FastAPI + Celery worker/beat, one container)
 #                              ├──► Neon Postgres (external, free)
 #                              └──► stockpilot-redis (Render Key Value, free)
 #
-# Free web services sleep after 15 min idle; DEPLOY.md sets up a free uptime ping.
+# Free web services sleep after 15 min idle; ping /health/live every 10 min to keep it warm.
 # On a paid plan, move the worker into its own `type: worker` service and drop
 # RUN_WORKER_IN_PROCESS.
 
@@ -47,7 +47,7 @@ services:
         generateValue: true
       - key: REDIS_URL
         fromService: { type: keyvalue, name: stockpilot-redis, property: connectionString }
-      # Values you paste in when creating the Blueprint (see DEPLOY.md):
+      # Values you paste in when creating the Blueprint:
       - key: DATABASE_URL        # Neon *direct* connection string (not the -pooler one)
         sync: false
       - key: CORS_ORIGINS        # e.g. ["https://stockpilot.vercel.app"]

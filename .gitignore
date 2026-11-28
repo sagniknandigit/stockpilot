@@ -21,3 +21,6 @@ dist/
 
 # Load-test output
 backend/loadtest/results/
+
+# Personal deployment notes (kept locally)
+DEPLOY.md

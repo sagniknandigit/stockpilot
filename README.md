@@ -217,8 +217,15 @@ This starts Postgres, Redis, the API (2 workers), a Celery worker, Celery beat, 
 
 The whole stack deploys for **$0, with no credit card**: Vercel (frontend), Render's free
 web service (API + Celery in one container), Neon (Postgres) and Render Key Value (Redis).
-[`DEPLOY.md`](DEPLOY.md) is a step-by-step guide (about 30 minutes), and `render.yaml` is
-the Render Blueprint.
+
+1. **Neon:** create a project and copy the *direct* (non-pooled) connection string. Run
+   `alembic upgrade head` and `python -m app.scripts.seed` locally with `DATABASE_URL` set to it.
+2. **Render:** New → Blueprint → this repo. `render.yaml` creates the API (Docker,
+   `RUN_WORKER_IN_PROCESS=true`) and a Key Value instance; paste `DATABASE_URL`,
+   `CORS_ORIGINS`, `APP_URL` and optionally `GEMINI_API_KEY`.
+3. **Vercel:** import the repo with root directory `frontend` and
+   `VITE_API_URL=https://<render-service>.onrender.com/api/v1`.
+4. **Uptime ping** (e.g. cron-job.org) on `/health/live` every 10 minutes, to avoid cold starts.
 
 ### Tests and checks
 
